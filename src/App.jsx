@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import "./App.css";
 import exportPDF from "./exportPDF";
+import galiaLogo from "./assets/galia.png";
 
 function App() {
   const previewRef = useRef();
@@ -276,6 +277,7 @@ function App() {
               activeTab={activeTab}
               displayTotal={displayTotal}
               companyInfo={companyInfo}
+              logo={galiaLogo}
             />
           </div>
         </div>
@@ -293,6 +295,7 @@ function App() {
           activeTab={activeTab}
           displayTotal={displayTotal}
           companyInfo={companyInfo}
+          logo={galiaLogo}
         />
       </div>
 
@@ -303,7 +306,7 @@ function App() {
   );
 }
 
-function PreviewDoc({ previewRef, client, event, menuItems, pricing, comments, activeTab, displayTotal, companyInfo }) {
+function PreviewDoc({ previewRef, client, event, menuItems, pricing, comments, activeTab, displayTotal, companyInfo, logo }) {
   const menuSections = [
     { key: "starters", label: "ראשונות" },
     { key: "mains", label: "עיקריות" },
@@ -318,7 +321,7 @@ function PreviewDoc({ previewRef, client, event, menuItems, pricing, comments, a
     <div className="preview-doc" ref={previewRef} dir="rtl">
       {/* Logo */}
       <div className="logo-wrap">
-        <img src="/galia.png" alt="גליה קוסקוס" onError={(e) => { e.target.style.display = "none"; }} />
+        <img src={logo} alt="גליה קוסקוס" />
       </div>
 
       {/* Header */}

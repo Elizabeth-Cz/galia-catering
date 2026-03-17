@@ -30,15 +30,11 @@ Then open `http://localhost:5173` in a browser (or on mobile via your local netw
 
 ## Logo
 
-Place the business logo at `public/galia.png`. It will appear at the top of the generated PDF. If the file is missing it is silently hidden.
+Place the business logo at `src/assets/galia.png`. It is imported by Vite at build time and appears centred at the top of the generated PDF.
 
 ## How PDF Generation Works
 
 A full-size (794px wide) copy of the quote document is rendered off-screen at all times. When the user clicks "הורד כ-PDF", `html2canvas-pro` captures that hidden element (with `dir="rtl"` set as an HTML attribute, which is required for correct RTL rendering in canvas) and `jsPDF` embeds the result as a PNG image in an A4 PDF. Multi-page documents are handled automatically.
-
-## Package Registry
-
-This project uses the **npm registry only** (`https://registry.npmjs.org`). Do not add or switch to any other registry.
 
 ## Build
 
