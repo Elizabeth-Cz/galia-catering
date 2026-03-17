@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+:root {
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f3f4f6;
+  margin: 0;
+  padding: 0;
+}
+
+/* PDF preview document — fixed A4 width, no overflow clipping */
+.preview-doc {
+  font-family: "Rubik", sans-serif;
+  direction: rtl;
+  text-align: right;
+  background: white;
+  padding: 2.5rem;
+  width: 794px;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
